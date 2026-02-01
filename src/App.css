@@ -1,0 +1,923 @@
+/* 文章编辑器样式 - 现代风格 */
+
+/* 全局样式 */
+.app {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* 主内容区渐变背景 */
+.app>div.flex-1 {
+  background: linear-gradient(135deg,
+      hsl(210, 100%, 97%) 0%,
+      hsl(240, 80%, 97%) 25%,
+      hsl(280, 80%, 97%) 50%,
+      hsl(30, 100%, 97%) 75%,
+      hsl(50, 100%, 97%) 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 卡片式编辑区 */
+.markdown-editor {
+  background: white;
+  overflow: hidden;
+  position: relative;
+}
+
+.preview-pane {
+  background: white !important;
+  overflow: hidden;
+}
+
+/* 工具栏样式 */
+.editor-toolbar {
+  background: linear-gradient(to right, hsl(210, 50%, 98%), hsl(220, 50%, 99%)) !important;
+  border-bottom: 1px solid hsl(214, 32%, 91%) !important;
+  padding: 12px 16px !important;
+}
+
+.preview-header {
+  background: linear-gradient(to right, hsl(210, 50%, 98%), hsl(220, 50%, 99%)) !important;
+  border-bottom: 1px solid hsl(214, 32%, 91%) !important;
+  padding: 12px 16px !important;
+}
+
+/* 预览区样式 */
+.preview-content {
+  line-height: 1.8;
+  color: #333;
+}
+
+.preview-content p {
+  margin-bottom: 1em;
+}
+
+.preview-content h1,
+.preview-content h2,
+.preview-content h3 {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.preview-content h1 {
+  font-size: 2rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: #1a1a1a;
+}
+
+.preview-content h2 {
+  font-size: 1.5rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #2a2a2a;
+}
+
+.preview-content h3 {
+  font-size: 1.25rem;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: #3a3a3a;
+}
+
+.preview-content ul,
+.preview-content ol {
+  margin-bottom: 1em;
+  padding-left: 2em;
+}
+
+.preview-content li {
+  margin-bottom: 0.25em;
+}
+
+.preview-content blockquote {
+  border-left: 4px solid #3b82f6;
+  padding-left: 1em;
+  margin: 1em 0;
+  color: #6b7280;
+  background: hsl(210, 100%, 98%);
+  padding: 1em;
+  border-radius: 0 8px 8px 0;
+}
+
+.preview-content code {
+  background-color: hsl(210, 40%, 96%);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.9em;
+  color: #3b82f6;
+}
+
+.preview-content pre {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  padding: 1em;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.preview-content pre code {
+  background-color: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+/* 图片样式 */
+.preview-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1em auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 表格样式 - 三线表 */
+.preview-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.95em;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.preview-content thead {
+  border-top: 2px solid #3b82f6;
+  border-bottom: 1px solid #3b82f6;
+  background: hsl(210, 100%, 98%);
+}
+
+.preview-content tbody {
+  border-bottom: 2px solid #3b82f6;
+}
+
+.preview-content th,
+.preview-content td {
+  padding: 0.75em 1em;
+  text-align: left;
+}
+
+.preview-content th {
+  font-weight: 600;
+  color: #3b82f6;
+}
+
+.preview-content tr:nth-child(even) {
+  background-color: hsl(210, 40%, 98%);
+}
+
+/* 题注样式 */
+.preview-content em:only-child {
+  display: block;
+  text-align: center;
+  font-size: 0.9em;
+  color: #6b7280;
+  margin: 0.5em 0 1em;
+}
+
+/* AI 词汇高亮 */
+.ai-highlight {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.ai-highlight:hover {
+  filter: brightness(0.95);
+  transform: scale(1.02);
+}
+
+/* CodeMirror 编辑器样式 */
+.cm-editor {
+  height: 100%;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  border-radius: 0 0 16px 16px;
+}
+
+.cm-editor.cm-focused {
+  outline: none;
+}
+
+/* 左侧边栏样式 */
+aside.border-r {
+  background: white !important;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.04);
+}
+
+/* 章节树样式 */
+.chapter-tree {
+  user-select: none;
+}
+
+.chapter-node {
+  position: relative;
+}
+
+.chapter-node:hover>div:first-child {
+  background-color: hsl(210, 100%, 97%);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(210, 40%, 98%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(214, 32%, 80%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(214, 32%, 65%);
+}
+
+/* 拖拽上传样式 */
+.markdown-editor {
+  position: relative;
+}
+
+/* 对话框样式覆盖 */
+[role="dialog"] {
+  max-height: 90vh;
+  overflow: auto;
+  border-radius: 16px !important;
+}
+
+/* 按钮悬停效果 - 仅应用于工具栏和头部按钮 */
+.app-header button,
+.editor-toolbar button,
+.chapter-tree button {
+  transition: all 0.2s ease;
+}
+
+.app-header button:hover,
+.editor-toolbar button:hover,
+.chapter-tree button:hover {
+  transform: translateY(-1px);
+}
+
+.app-header button:active,
+.editor-toolbar button:active,
+.chapter-tree button:active {
+  transform: translateY(0);
+}
+
+/* 顶部导航栏 */
+.app-header {
+  background: white !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  border-bottom: none !important;
+}
+
+/* 响应式调整 */
+@media (max-width: 1024px) {
+  .preview-content h1 {
+    font-size: 1.75rem;
+  }
+
+  .preview-content h2 {
+    font-size: 1.375rem;
+  }
+
+  .preview-content h3 {
+    font-size: 1.125rem;
+  }
+
+  .markdown-editor,
+  .preview-pane {
+    margin: 8px;
+    border-radius: 12px;
+  }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chapter-node {
+  animation: fadeIn 0.2s ease;
+}
+
+/* 工具提示 */
+[title] {
+  position: relative;
+}
+
+/* 选中状态 */
+.chapter-node [data-selected="true"] {
+  background-color: hsl(210, 100%, 95%);
+  color: hsl(217, 91%, 50%);
+}
+
+/* 输入框样式 */
+input:focus,
+textarea:focus {
+  border-color: hsl(217, 91%, 60%) !important;
+  box-shadow: 0 0 0 3px hsla(217, 91%, 60%, 0.15) !important;
+}
+
+/* 主按钮样式增强 */
+.bg-primary {
+  background: linear-gradient(135deg, hsl(217, 91%, 55%) 0%, hsl(217, 91%, 60%) 100%) !important;
+  box-shadow: 0 4px 12px -2px hsla(217, 91%, 50%, 0.4);
+}
+
+.bg-primary:hover {
+  background: linear-gradient(135deg, hsl(217, 91%, 50%) 0%, hsl(217, 91%, 55%) 100%) !important;
+  box-shadow: 0 6px 16px -2px hsla(217, 91%, 50%, 0.5);
+}
+
+/* 侧边栏切换按钮 */
+.w-6.h-full {
+  background: white !important;
+  border-left: none;
+  border-right: 1px solid hsl(214, 32%, 91%);
+  transition: all 0.2s ease;
+}
+
+.w-6.h-full:hover {
+  background: hsl(210, 100%, 98%) !important;
+}
+
+/* 空白占位区域 */
+.text-muted-foreground.py-8,
+.text-muted-foreground.py-4 {
+  opacity: 0.8;
+}
+
+/* 顶部按钮组样式 */
+.app-header .gap-2 button {
+  border-radius: 8px;
+}
+
+/* ========================================
+   Tiptap 编辑器样式 - 现代专业设计
+   ======================================== */
+
+/* 编辑器容器 */
+.tiptap-editor {
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* 编辑器工具栏 */
+.editor-toolbar {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+.editor-toolbar button {
+  transition: all 0.15s ease;
+}
+
+.editor-toolbar button:hover {
+  transform: translateY(-1px);
+}
+
+/* 编辑器内容区 */
+.tiptap-editor-content {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  color: #334155;
+  letter-spacing: -0.01em;
+  padding: 2rem 2.5rem !important;
+  min-height: 500px !important;
+  background: #ffffff;
+  caret-color: #3b82f6;
+}
+
+.tiptap-editor-content:focus {
+  outline: none;
+}
+
+/* 占位符 */
+.tiptap-editor-content p.is-editor-empty:first-child::before {
+  color: #94a3b8;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  font-style: italic;
+}
+
+/* ========================================
+   标题样式 - 层次分明的视觉设计
+   ======================================== */
+
+.tiptap-editor-content h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 2.5rem 0 1.25rem 0;
+  color: #0f172a;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.tiptap-editor-content h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);
+  border-radius: 2px;
+}
+
+.tiptap-editor-content h2 {
+  font-size: 1.625rem;
+  font-weight: 700;
+  margin: 2rem 0 1rem 0;
+  color: #1e293b;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  padding-left: 1rem;
+  border-left: 4px solid #3b82f6;
+}
+
+.tiptap-editor-content h3 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  margin: 1.75rem 0 0.875rem 0;
+  color: #334155;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+/* ========================================
+   段落和文本样式
+   ======================================== */
+
+.tiptap-editor-content p {
+  margin: 1rem 0;
+  text-align: justify;
+  text-indent: 2em;
+}
+
+/* 标题后的第一个段落、题注等特殊段落不缩进 */
+.tiptap-editor-content h1 + p,
+.tiptap-editor-content h2 + p,
+.tiptap-editor-content h3 + p,
+.tiptap-editor-content p.image-caption {
+  text-indent: 0;
+}
+
+/* 硬换行（Shift+Enter）样式 */
+.tiptap-editor-content br {
+  display: block;
+  content: "";
+  margin-bottom: 0.3em;
+}
+
+.tiptap-editor-content strong {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.tiptap-editor-content em {
+  font-style: italic;
+  color: #475569;
+}
+
+.tiptap-editor-content s {
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+/* ========================================
+   高亮样式 - 多彩高亮效果
+   ======================================== */
+
+.tiptap-editor-content mark {
+  padding: 0.125rem 0.25rem;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ========================================
+   列表样式 - 现代设计的列表
+   ======================================== */
+
+.tiptap-editor-content ul,
+.tiptap-editor-content ol {
+  padding-left: 1.75rem;
+  margin: 1.25rem 0;
+}
+
+.tiptap-editor-content ul {
+  list-style-type: none;
+}
+
+.tiptap-editor-content ul li {
+  position: relative;
+  padding-left: 0.5rem;
+}
+
+.tiptap-editor-content ul li::before {
+  content: '';
+  position: absolute;
+  left: -1.25rem;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+  border-radius: 50%;
+}
+
+.tiptap-editor-content ol {
+  list-style-type: none;
+  counter-reset: item;
+}
+
+.tiptap-editor-content ol li {
+  position: relative;
+  padding-left: 0.5rem;
+  counter-increment: item;
+}
+
+.tiptap-editor-content ol li::before {
+  content: counter(item);
+  position: absolute;
+  left: -1.75rem;
+  top: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #3b82f6;
+  background: #eff6ff;
+  border-radius: 50%;
+}
+
+.tiptap-editor-content li {
+  margin: 0.5rem 0;
+  line-height: 1.7;
+}
+
+/* 嵌套列表 */
+.tiptap-editor-content ul ul,
+.tiptap-editor-content ol ol,
+.tiptap-editor-content ul ol,
+.tiptap-editor-content ol ul {
+  margin: 0.5rem 0;
+}
+
+/* ========================================
+   引用样式 - 优雅的引用块
+   ======================================== */
+
+.tiptap-editor-content blockquote {
+  position: relative;
+  border: none;
+  padding: 1.25rem 1.5rem 1.25rem 2rem;
+  margin: 1.5rem 0;
+  color: #475569;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 12px;
+  font-style: italic;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.tiptap-editor-content blockquote::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  font-size: 4rem;
+  font-family: Georgia, serif;
+  color: #3b82f6;
+  opacity: 0.3;
+  line-height: 1;
+}
+
+.tiptap-editor-content blockquote p {
+  margin: 0;
+}
+
+/* ========================================
+   代码样式 - 专业的代码展示
+   ======================================== */
+
+.tiptap-editor-content code {
+  background: linear-gradient(135deg, #fef2f2 0%, #fce7f3 100%);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Menlo', monospace;
+  font-size: 0.875em;
+  color: #be185d;
+  border: 1px solid rgba(190, 24, 93, 0.1);
+}
+
+.tiptap-editor-content pre {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #e2e8f0;
+  padding: 1.5rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 10px 20px -5px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tiptap-editor-content pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  border: none;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ========================================
+   图片样式 - 精美的图片展示
+   ======================================== */
+
+.tiptap-editor-content .editor-image,
+.tiptap-editor-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin: 1.5rem auto;
+  display: block;
+  box-shadow:
+    0 4px 12px -2px rgba(0, 0, 0, 0.08),
+    0 20px 40px -10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tiptap-editor-content .editor-image:hover,
+.tiptap-editor-content img:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 8px 24px -4px rgba(0, 0, 0, 0.12),
+    0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+/* 图片题注样式 */
+.tiptap-editor-content p.image-caption {
+  text-align: center;
+  color: #64748b;
+  font-size: 0.9em;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+/* ========================================
+   表格样式 - 学术论文三线表
+   ======================================== */
+
+.tiptap-editor-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+  font-size: 0.95em;
+  border: none;
+}
+
+/* 三线表结构：
+   1. 表格顶部粗线
+   2. 表头下方细线
+   3. 表格底部粗线
+*/
+
+.tiptap-editor-content thead {
+  border-top: 2px solid #333;
+  border-bottom: 1px solid #333;
+}
+
+.tiptap-editor-content tbody {
+  border-bottom: 2px solid #333;
+}
+
+.tiptap-editor-content th,
+.tiptap-editor-content td {
+  border: none;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.tiptap-editor-content th {
+  font-weight: 600;
+  color: #1e293b;
+  background: transparent;
+}
+
+.tiptap-editor-content tbody tr {
+  border: none;
+}
+
+.tiptap-editor-content tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* 用例表格特殊样式 */
+.tiptap-editor-content table.usecase-table {
+  margin: 1.5rem 0;
+}
+
+.tiptap-editor-content table.usecase-table th,
+.tiptap-editor-content table.usecase-table td:first-child {
+  font-weight: 600;
+  background: #f8fafc;
+  width: 120px;
+  text-align: left;
+}
+
+/* ========================================
+   选中状态样式
+   ======================================== */
+
+.tiptap-editor-content ::selection {
+  background: rgba(59, 130, 246, 0.2);
+  color: inherit;
+}
+
+.tiptap-editor-content ::-moz-selection {
+  background: rgba(59, 130, 246, 0.2);
+  color: inherit;
+}
+
+/* ========================================
+   链接样式 - 优雅的链接效果
+   ======================================== */
+
+.tiptap-editor-content a {
+  color: #3b82f6;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.tiptap-editor-content a:hover {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+
+/* ========================================
+   水平线样式
+   ======================================== */
+
+.tiptap-editor-content hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #cbd5e1 20%, #cbd5e1 80%, transparent 100%);
+  margin: 2.5rem 0;
+}
+
+/* ========================================
+   编辑器滚动条样式
+   ======================================== */
+
+.tiptap-editor-content::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.tiptap-editor-content::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.tiptap-editor-content::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.tiptap-editor-content::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ========================================
+   首行缩进（可选）
+   ======================================== */
+
+.tiptap-editor-content p+p {
+  text-indent: 2em;
+}
+
+.tiptap-editor-content h1+p,
+.tiptap-editor-content h2+p,
+.tiptap-editor-content h3+p,
+.tiptap-editor-content blockquote+p,
+.tiptap-editor-content pre+p,
+.tiptap-editor-content ul+p,
+.tiptap-editor-content ol+p,
+.tiptap-editor-content table+p {
+  text-indent: 0;
+}
+
+/* ========================================
+   打印样式优化
+   ======================================== */
+
+@media print {
+  .tiptap-editor-content {
+    padding: 0 !important;
+    font-size: 12pt;
+    line-height: 1.6;
+    color: #000;
+  }
+
+  .tiptap-editor-content h1::after {
+    display: none;
+  }
+
+  .tiptap-editor-content img {
+    box-shadow: none;
+  }
+}
+
+/* ========================================
+   图片题注样式
+   ======================================== */
+
+.tiptap-editor-content .image-figure {
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.tiptap-editor-content .image-figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 12px -2px rgba(0, 0, 0, 0.08),
+    0 20px 40px -10px rgba(0, 0, 0, 0.1);
+  display: inline-block;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tiptap-editor-content .image-figure img:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 8px 24px -4px rgba(0, 0, 0, 0.12),
+    0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+.tiptap-editor-content .image-caption {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #64748b;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* ========================================
+   预览区折叠样式
+   ======================================== */
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
